@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ledgerly | Personal Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">L</span><span>Ledgerly</span></div>
+      <p class="side-label">WORKSPACE</p>
+      <a class="nav active" href="#dashboard">▦ <span>Dashboard</span></a>
+      <a class="nav" href="#transactions">↕ <span>Transactions</span></a>
+      <a class="nav" href="#analytics">◔ <span>Analytics</span></a>
+      <div class="side-note"><span>✦</span><b>Spend wisely.</b><small>Small steps build better financial habits.</small></div>
+    </aside>
+    <main class="main" id="dashboard">
+      <header><div><p class="eyebrow">PERSONAL FINANCE</p><h1>Good day, Ayman <span>✦</span></h1><p class="muted">Here’s your money overview.</p></div><button class="primary" id="addBtn">＋ Add transaction</button></header>
+      <section class="summary">
+        <article class="metric"><div class="metric-top">Total balance <span class="ico">◈</span></div><h2 id="balance">Rs. 0.00</h2><small>Income minus expenses</small></article>
+        <article class="metric"><div class="metric-top">Total income <span class="ico green">↗</span></div><h2 class="green-text" id="income">Rs. 0.00</h2><small>Money received</small></article>
+        <article class="metric"><div class="metric-top">Total expenses <span class="ico red">↘</span></div><h2 class="red-text" id="expenses">Rs. 0.00</h2><small>Money spent</small></article>
+      </section>
+      <section class="budget panel">
+        <div><p class="eyebrow">MONTHLY BUDGET</p><h3>Keep your spending on track</h3><p class="muted" id="budgetText">Set a monthly budget to monitor expenses.</p></div>
+        <div class="budget-control"><label for="budgetInput">Budget (LKR)</label><div><input id="budgetInput" type="number" min="0" placeholder="e.g. 50000"><button id="saveBudget">Save</button></div><div class="bar"><span id="budgetBar"></span></div><small id="budgetStatus">No budget set</small></div>
+      </section>
+      <section class="content-grid" id="analytics">
+        <article class="panel"><div class="panel-head"><div><p class="eyebrow">BREAKDOWN</p><h3>Expense categories</h3></div></div><div class="chart-wrap"><canvas id="categoryChart"></canvas></div></article>
+        <article class="panel"><div class="panel-head"><div><p class="eyebrow">MONTHLY OVERVIEW</p><h3>Income vs expenses</h3></div></div><div class="chart-wrap"><canvas id="monthlyChart"></canvas></div></article>
+      </section>
+      <section class="panel transactions" id="transactions">
+        <div class="panel-head"><div><p class="eyebrow">YOUR ACTIVITY</p><h3>Recent transactions</h3></div><button class="outline" id="exportBtn">↓ Export CSV</button></div>
+        <div class="filters"><input id="search" placeholder="Search transactions..."><select id="typeFilter"><option value="all">All types</option><option value="income">Income</option><option value="expense">Expenses</option></select></div>
+        <div class="table-wrap"><table><thead><tr><th>DESCRIPTION</th><th>CATEGORY</th><th>DATE</th><th>TYPE</th><th>AMOUNT</th><th></th></tr></thead><tbody id="transactionRows"></tbody></table></div>
+        <p class="empty" id="emptyState">No transactions yet. Add your first transaction.</p>
+      </section>
+      <footer>© 2026 Ledgerly · Personal Expense Tracker</footer>
+    </main>
+  </div>
+  <div class="modal hidden" id="modal">
+    <form class="modal-card" id="transactionForm">
+      <button type="button" class="close" id="closeModal">×</button><p class="eyebrow">NEW RECORD</p><h2>Add transaction</h2>
+      <label>Description<input id="description" required maxlength="60" placeholder="e.g. Grocery shopping"></label>
+      <div class="form-row"><label>Type<select id="type"><option value="expense">Expense</option><option value="income">Income</option></select></label><label>Amount (LKR)<input id="amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label></div>
+      <div class="form-row"><label>Category<select id="category"><option>Food</option><option>Transport</option><option>Education</option><option>Shopping</option><option>Bills</option><option>Health</option><option>Salary</option><option>Freelance</option><option>Other</option></select></label><label>Date<input id="date" type="date" required></label></div>
+      <button class="primary full" type="submit">Save transaction</button>
+    </form>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
